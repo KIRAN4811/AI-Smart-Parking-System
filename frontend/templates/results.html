@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking Guidance Results - AI-Based Smart Parking Guidance & Reservation System</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/pages.css">
+    <link rel="stylesheet" href="/static/css/parking-map.css">
+    <link rel="stylesheet" href="/static/css/results.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="container">
+            <a href="/" class="logo-brand">
+                <div class="logo-icon">🅿️</div>
+                <div class="logo-text">AI-Based Smart Parking Guidance & Reservation System</div>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/upload">Upload</a></li>
+                <li><a href="/results" class="active">Results</a></li>
+                <li><a href="/parking-map">Parking Map</a></li>
+                <li><a href="/admin/login" class="btn btn-outline">Admin Login</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="main-wrapper results-wrapper">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Smart Parking Dashboard</div>
+                <h1 class="section-title">Live Parking Guidance & Occupancy Results</h1>
+                <p class="subtitle" style="margin: 0.5rem auto 0 auto;">Real-time calibrated parking slot occupancy and intelligent slot recommendation.</p>
+            </div>
+
+            <!-- Synchronization Status Notification Banner -->
+            <div class="card mb-3 text-center" id="sync-toast-banner" style="display: none; background: rgba(37, 99, 235, 0.15); border-color: #3b82f6; padding: 0.8rem 1.5rem; transition: all 0.3s ease;">
+                <span style="color: #60a5fa; font-weight: 700; font-size: 0.95rem;" id="sync-toast-text">⚡ Parking Map Synchronized</span>
+            </div>
+
+            <!-- Missing Data Notice Card (hidden when data exists) -->
+            <div class="card text-center mb-4" id="no-data-card" style="display: none; border-color: #3b82f6;">
+                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">ℹ️</div>
+                <h3 class="card-title">No Recent Detection Results Found</h3>
+                <p class="card-desc" style="max-width: 500px; margin: 0.5rem auto 1.5rem auto;">
+                    Please upload a parking lot camera frame image first to process occupancy and view the smart parking map.
+                </p>
+                <a href="/upload" class="btn btn-primary btn-lg">Go to Upload Page</a>
+            </div>
+
+            <!-- Smart Parking Guidance Banner Card -->
+            <div class="guidance-banner-card">
+                <div class="guidance-left">
+                    <div class="guidance-icon-badge">⭐</div>
+                    <div>
+                        <div class="guidance-tag">Recommended Parking Slot</div>
+                        <div id="guidance-recommended-slot-display" class="guidance-slot-title">Slot #--</div>
+                        <div class="guidance-subtext">
+                            <span class="guidance-loc-icon">📍</span>
+                            <span id="guidance-reason-display">Nearest available slot to Main Entrance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="guidance-right">
+                    <a href="/parking-map" id="btn-select-slot-nav" class="btn btn-primary">View Parking Map & Select Slot</a>
+                </div>
+            </div>
+
+            <!-- Stats Overview Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h4>Total Slots</h4>
+                        <div class="stat-number" id="res-total">42</div>
+                    </div>
+                    <div class="badge badge-blue">Capacity</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h4>Available Slots</h4>
+                        <div class="stat-number blue" id="res-available">--</div>
+                    </div>
+                    <div class="badge badge-blue">Available (Green)</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h4>Occupied Slots</h4>
+                        <div class="stat-number red" id="res-occupied">--</div>
+                    </div>
+                    <div class="badge badge-red">Occupied (Red)</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h4>Reserved Slots</h4>
+                        <div class="stat-number amber" id="res-reserved">0</div>
+                    </div>
+                    <div class="badge badge-amber">Reserved (Amber)</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h4>Occupancy Rate</h4>
+                        <div class="stat-number" id="res-percentage">--%</div>
+                    </div>
+                    <div class="badge badge-green">Utilization</div>
+                </div>
+            </div>
+
+            <!-- Primary Visualization: Large Calibrated Parking Map Overlay -->
+            <div class="results-map-card">
+                <div class="results-map-header">
+                    <h3 class="results-map-title">🗺️ Calibrated Parking Map</h3>
+                    <div class="results-map-legend">
+                        <span class="legend-item"><span class="legend-indicator blue" style="background:#22c55e;"></span> Available</span>
+                        <span class="legend-item"><span class="legend-indicator red" style="background:#ef4444;"></span> Occupied</span>
+                        <span class="legend-item"><span class="legend-indicator amber" style="background:#f59e0b;"></span> Reserved</span>
+                    </div>
+                </div>
+                <div class="results-map-body">
+                    <div class="fixed-map-viewport results-map-viewport">
+                        <!-- Background Base Map -->
+                        <img src="/static/images/parking_map.png" class="fixed-map-bg-image" alt="Calibrated Parking Map Base">
+                        <!-- Overlay Interactive Calibrated Slots -->
+                        <div id="results-map-overlay" class="fixed-map-interactive-layer">
+                            <!-- Populated dynamically by results.js -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Professional Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <h3 class="footer-title">AI-Based Smart Parking Guidance & Reservation System</h3>
+            <p class="footer-tagline">Smart AI-powered parking guidance and reservation platform.</p>
+            <div class="footer-copyright">
+                &copy; 2026 AI-Based Smart Parking Guidance & Reservation System. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/parking-map.js?v=5.2.3"></script>
+    <script src="/static/js/results.js?v=5.3.0"></script>
+</body>
+</html>
+

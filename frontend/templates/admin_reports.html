@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics - SmartPark AI</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="/admin/dashboard" class="sidebar-brand">
+                    <div class="logo-icon">🅿️</div>
+                    <div>SmartPark <span>Admin</span></div>
+                </a>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="/admin/dashboard" class="sidebar-link">
+                    <span>📊</span> Overview Dashboard
+                </a>
+                <a href="/admin/parking-management" class="sidebar-link">
+                    <span>🅿️</span> Parking Management
+                </a>
+                <a href="/admin/reservations" class="sidebar-link">
+                    <span>📅</span> Reservations Overview
+                </a>
+                <a href="/admin/reports" class="sidebar-link active">
+                    <span>📈</span> Reports & Analytics
+                </a>
+                <a href="/admin/settings" class="sidebar-link">
+                    <span>⚙️</span> System Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" id="btn-logout" class="btn btn-outline btn-block">
+                    <span>🚪</span> Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="admin-content">
+            <!-- Top Navbar -->
+            <header class="admin-navbar">
+                <div class="flex-between" style="width: 100%;">
+                    <div class="flex-between" style="gap: 1rem;">
+                        <button class="nav-toggle" id="sidebar-toggle" style="display: inline-block;">☰</button>
+                        <div class="admin-title-area">
+                            <h2>Occupancy Reports & Facility Analytics</h2>
+                        </div>
+                    </div>
+
+                    <div class="admin-user-profile">
+                        <div class="user-avatar">A</div>
+                        <div>
+                            <div class="user-name">System Admin</div>
+                            <div class="user-role">Administrator</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Body -->
+            <main class="admin-page-body">
+                <!-- 5 Parking Summary Metrics Cards -->
+                <div class="admin-metrics-grid mb-4">
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.8rem; font-weight: 600;">TOTAL CAPACITY</div>
+                        <div id="stat-total-slots" style="font-size: 1.8rem; font-weight: 800;">42</div>
+                        <div class="badge badge-blue mt-1">Zone A Capacity</div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.8rem; font-weight: 600;">AVAILABLE SLOTS</div>
+                        <div id="stat-available-slots" style="font-size: 1.8rem; font-weight: 800; color: #60a5fa;">-</div>
+                        <div class="badge badge-blue mt-1">Available (Blue)</div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.8rem; font-weight: 600;">OCCUPIED SLOTS</div>
+                        <div id="stat-occupied-slots" style="font-size: 1.8rem; font-weight: 800; color: #f87171;">-</div>
+                        <div class="badge badge-red mt-1">Occupied (Red)</div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.8rem; font-weight: 600;">RESERVED SLOTS</div>
+                        <div id="stat-reserved-slots" style="font-size: 1.8rem; font-weight: 800; color: #fbbf24;">-</div>
+                        <div class="badge badge-yellow mt-1">Reserved (Amber)</div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.8rem; font-weight: 600;">OCCUPANCY %</div>
+                        <div id="stat-occupancy-pct" style="font-size: 1.8rem; font-weight: 800; color: #34d399;">-</div>
+                        <div class="badge badge-green mt-1">Occupancy Rate</div>
+                    </div>
+                </div>
+
+                <!-- Reservation Metrics & Data Export Bar -->
+                <div class="admin-metrics-grid mb-4">
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.8rem; font-weight: 600;">TOTAL RESERVATIONS</div>
+                        <div id="stat-total-res" style="font-size: 1.8rem; font-weight: 800;">-</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Lifetime Database Records</div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.8rem; font-weight: 600;">ACTIVE RESERVATIONS</div>
+                        <div id="stat-active-res" style="font-size: 1.8rem; font-weight: 800; color: #60a5fa;">-</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Currently Active</div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.8rem; font-weight: 600;">COMPLETED RESERVATIONS</div>
+                        <div id="stat-completed-res" style="font-size: 1.8rem; font-weight: 800; color: #34d399;">-</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Fulfilled</div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.8rem; font-weight: 600;">CANCELLED / EXPIRED</div>
+                        <div id="stat-cancelled-res" style="font-size: 1.8rem; font-weight: 800; color: #f87171;">-</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Cancelled</div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.8rem; font-weight: 600;">REPORT EXPORT</div>
+                        <div class="flex-between mt-2" style="gap: 0.5rem; flex-direction: column;">
+                            <button type="button" id="btn-export-csv" class="btn btn-primary btn-block" style="font-size: 0.85rem; padding: 0.4rem 0.6rem;">
+                                📄 Export CSV Report
+                            </button>
+                            <button type="button" id="btn-export-json" class="btn btn-outline btn-block" style="font-size: 0.85rem; padding: 0.4rem 0.6rem;">
+                                📦 Export JSON Dataset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls & Occupancy Trend Chart -->
+                <div class="admin-card mb-4">
+                    <div class="flex-between mb-3" style="flex-wrap: wrap; gap: 1rem;">
+                        <h3 class="card-title mb-0">Facility Occupancy Trends</h3>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <label for="analytics-period-select" style="font-size: 0.85rem; font-weight: 600;" class="text-muted">Trend Period:</label>
+                            <select id="analytics-period-select" class="form-control" style="width: auto; padding: 0.3rem 0.6rem;">
+                                <option value="daily">Daily Statistics</option>
+                                <option value="weekly">Weekly Statistics</option>
+                                <option value="monthly">Monthly Statistics</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container-box" style="height: 280px;">
+                        <canvas id="occupancyTrendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Status Distribution Charts & Slot Usage Statistics -->
+                <div class="dashboard-main-grid mb-4">
+                    <!-- Parking Distribution Breakdown -->
+                    <div class="admin-card">
+                        <h3 class="card-title mb-3">Parking & Reservation Distribution</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div>
+                                <div class="text-muted text-center mb-2" style="font-size: 0.8rem; font-weight: 600;">Slot Status Distribution</div>
+                                <div style="height: 180px; position: relative;">
+                                    <canvas id="statusDistributionChart"></canvas>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="text-muted text-center mb-2" style="font-size: 0.8rem; font-weight: 600;">Reservation Status Distribution</div>
+                                <div style="height: 180px; position: relative;">
+                                    <canvas id="reservationDistributionChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Most Frequently Reserved Slots (Slot Usage) -->
+                    <div class="admin-card">
+                        <h3 class="card-title mb-3">Most Frequently Reserved Slots</h3>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Parking Slot</th>
+                                        <th>Reservation Count</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="slot-usage-table-body">
+                                    <tr>
+                                        <td colspan="2" class="text-center py-3 text-muted">Loading slot usage stats...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reservation History Ledger with Date & Status Filters -->
+                <div class="admin-card mb-4">
+                    <div class="flex-between mb-3" style="flex-wrap: wrap; gap: 1rem;">
+                        <h3 class="card-title mb-0">Historical Reservation Ledger</h3>
+                        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+                            <div style="display: flex; align-items: center; gap: 0.4rem;">
+                                <label for="history-date-filter" class="text-muted" style="font-size: 0.8rem; font-weight: 600;">Date:</label>
+                                <select id="history-date-filter" class="form-control form-control-sm" style="width: 140px;">
+                                    <option value="ALL">All Time</option>
+                                    <option value="TODAY">Today</option>
+                                    <option value="7DAYS">Last 7 Days</option>
+                                    <option value="30DAYS">Last 30 Days</option>
+                                </select>
+                            </div>
+
+                            <div style="display: flex; align-items: center; gap: 0.4rem;">
+                                <label for="history-status-filter" class="text-muted" style="font-size: 0.8rem; font-weight: 600;">Status:</label>
+                                <select id="history-status-filter" class="form-control form-control-sm" style="width: 140px;">
+                                    <option value="ALL">All Statuses</option>
+                                    <option value="ACTIVE">Active</option>
+                                    <option value="COMPLETED">Completed</option>
+                                    <option value="CANCELLED">Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Reservation ID</th>
+                                    <th>Slot Number</th>
+                                    <th>Driver / User Name</th>
+                                    <th>Vehicle Number</th>
+                                    <th>Booking Time</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reports-history-table-body">
+                                <tr>
+                                    <td colspan="6" class="text-center py-3 text-muted">Loading reservation history...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Period Statistics Summary Table -->
+                <div class="admin-card">
+                    <h3 class="card-title mb-3">Facility Period Summary Statistics</h3>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Period</th>
+                                    <th>Avg Occupied</th>
+                                    <th>Avg Available</th>
+                                    <th>Total Reservations</th>
+                                    <th>Occupancy Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody id="period-stats-table-body">
+                                <tr>
+                                    <td colspan="5" class="text-center py-3 text-muted">Loading period statistics...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

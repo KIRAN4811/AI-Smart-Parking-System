@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Management - SmartPark Admin</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+    <link rel="stylesheet" href="/static/css/parking-map.css">
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="/admin/dashboard" class="sidebar-brand">
+                    <div class="logo-icon">🅿️</div>
+                    <div>SmartPark <span>Admin</span></div>
+                </a>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="/admin/dashboard" class="sidebar-link">
+                    <span>📊</span> Overview Dashboard
+                </a>
+                <a href="/admin/parking-management" class="sidebar-link active">
+                    <span>🅿️</span> Parking Management
+                </a>
+                <a href="/admin/reservations" class="sidebar-link">
+                    <span>📅</span> Reservations Overview
+                </a>
+                <a href="/admin/reports" class="sidebar-link">
+                    <span>📈</span> Reports & Analytics
+                </a>
+                <a href="/admin/settings" class="sidebar-link">
+                    <span>⚙️</span> System Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" id="btn-logout" class="btn btn-outline btn-block">
+                    <span>🚪</span> Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="admin-content">
+            <!-- Top Navbar -->
+            <header class="admin-navbar">
+                <div class="flex-between" style="width: 100%;">
+                    <div class="flex-between" style="gap: 1rem;">
+                        <button class="nav-toggle" id="sidebar-toggle" style="display: inline-block;">☰</button>
+                        <div class="admin-title-area">
+                            <h2>Parking Management & AI Detection</h2>
+                        </div>
+                    </div>
+
+                    <div class="admin-user-profile">
+                        <div class="user-avatar">A</div>
+                        <div>
+                            <div class="user-name">System Admin</div>
+                            <div class="user-role">Administrator</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Body -->
+            <main class="admin-page-body">
+                <!-- Capacity Summary & Controls Toolbar -->
+                <div class="card mb-4" style="background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(51, 65, 85, 0.6); padding: 1.25rem;">
+                    <div class="flex-between" style="flex-wrap: wrap; gap: 1rem;">
+                        <!-- Controls: Search & Filter -->
+                        <div class="flex-between" style="gap: 0.75rem; flex-wrap: wrap;">
+                            <input type="text" id="admin-slot-search" class="form-control" placeholder="🔍 Search Slot #..." style="width: 180px; height: 38px;">
+                            <select id="admin-slot-filter" class="form-control" style="width: 160px; height: 38px;">
+                                <option value="ALL">All Statuses</option>
+                                <option value="AVAILABLE">Available (Blue)</option>
+                                <option value="OCCUPIED">Occupied (Red)</option>
+                                <option value="RESERVED">Reserved (Amber)</option>
+                            </select>
+                            <button type="button" id="btn-refresh-status" class="btn btn-outline btn-sm" style="height: 38px;">🔄 Refresh Status</button>
+                            <input type="file" id="ai-image-input" accept=".jpg,.jpeg,.png" style="display: none;">
+                            <button type="button" id="btn-trigger-upload" class="btn btn-outline btn-sm" style="height: 38px;">📁 AI Image</button>
+                            <button type="button" id="btn-run-ai-detect" class="btn btn-primary btn-sm" style="height: 38px;" disabled>🤖 Run AI</button>
+                        </div>
+                        
+                        <!-- Statistics Counters -->
+                        <div class="legend-group" style="margin: 0; flex-wrap: wrap; gap: 0.75rem;">
+                            <div class="legend-badge">
+                                <span>Total:</span>
+                                <span class="legend-counter" id="admin-total-slots" style="color: #cbd5e1;">42</span>
+                            </div>
+                            <div class="legend-badge">
+                                <span class="legend-indicator" style="background-color: #60a5fa; box-shadow: 0 0 8px #60a5fa;"></span>
+                                <span>Available:</span>
+                                <span class="legend-counter" id="admin-available-slots" style="color: #60a5fa;">--</span>
+                            </div>
+                            <div class="legend-badge">
+                                <span class="legend-indicator red"></span>
+                                <span>Occupied:</span>
+                                <span class="legend-counter red-text" id="admin-occupied-slots">--</span>
+                            </div>
+                            <div class="legend-badge">
+                                <span class="legend-indicator" style="background-color: #fbbf24; box-shadow: 0 0 8px #fbbf24;"></span>
+                                <span>Reserved:</span>
+                                <span class="legend-counter" id="admin-reserved-slots" style="color: #fbbf24;">--</span>
+                            </div>
+                            <div class="legend-badge">
+                                <span>Occupancy:</span>
+                                <span class="legend-counter" id="admin-occupancy-percentage" style="color: #34d399;">--%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detection Progress Indicator -->
+                    <div id="ai-detection-progress" style="display: none; margin-top: 1rem; padding: 0.75rem; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px; color: #60a5fa; font-weight: 600; text-align: center;">
+                        <span class="spinner" style="margin-right: 0.5rem;">⏳</span> <span id="progress-text">Running YOLOv11 AI Model inference and matching coordinates...</span>
+                    </div>
+                </div>
+
+                <!-- Calibration Actions Toolbar -->
+                <div class="calibration-toolbar mb-3">
+                    <div class="flex-between" style="gap: 0.75rem;">
+                        <button id="btn-add-slot" class="btn btn-outline btn-sm">➕ Add Slot</button>
+                        <button id="btn-reset-calibration" class="btn btn-outline btn-sm">🔄 Reset to Server</button>
+                        <button id="btn-toggle-preview" class="btn btn-outline btn-sm">👁️ Preview Calibration</button>
+                    </div>
+                    <div class="flex-between" style="gap: 0.75rem;">
+                        <span id="calibration-status-badge" class="badge badge-blue">Monitoring Mode</span>
+                        <button id="btn-save-calibration" class="btn btn-primary btn-sm">💾 Save Calibration to SQLite</button>
+                    </div>
+                </div>
+
+                <!-- Calibration Workspace Grid -->
+                <div class="calibration-grid mb-4">
+                    <!-- Map Viewport -->
+                    <div class="map-wrapper-card" style="margin-bottom: 0;">
+                        <div class="fixed-map-viewport" id="calibration-viewport">
+                            <img src="/static/images/parking_map.png" class="fixed-map-bg-image" alt="Final Parking Map (Version 2)">
+                            <div id="calibration-overlay" class="fixed-map-interactive-layer"></div>
+                        </div>
+                    </div>
+
+                    <!-- Selected Slot Property & Reservation Details Editor -->
+                    <div class="calibration-editor-card">
+                        <h3 class="card-title mb-2" style="font-size: 1.1rem;">Slot & Reservation Details</h3>
+                        <p class="text-muted mb-3" style="font-size: 0.85rem;" id="editor-hint">Select a parking slot box on the map or from the list below to view details and reservation status.</p>
+                        
+                        <div id="slot-details-container" style="display: none;">
+                            <!-- Header Info -->
+                            <div style="padding: 0.8rem; background: rgba(15, 23, 42, 0.6); border-radius: 8px; border: 1px solid var(--border-color);" class="mb-3">
+                                <div class="flex-between mb-1">
+                                    <span style="font-weight: 800; font-size: 1.2rem; color: #60a5fa;" id="detail-slot-number">Slot #--</span>
+                                    <span id="detail-slot-status-badge" class="badge badge-blue">AVAILABLE</span>
+                                </div>
+                                <div class="text-muted" style="font-size: 0.85rem;" id="detail-slot-zone">Zone A - Main Facility</div>
+                            </div>
+
+                            <!-- Active Reservation Card (If RESERVED) -->
+                            <div id="detail-reservation-card" style="display: none; padding: 1rem; background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 8px;" class="mb-3">
+                                <div style="font-size: 0.8rem; font-weight: 700; color: #fbbf24; text-transform: uppercase; margin-bottom: 0.5rem;">📅 Active Driver Reservation</div>
+                                <div style="display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem;">
+                                    <div class="flex-between">
+                                        <span class="text-muted">Reservation ID:</span>
+                                        <span style="font-weight: 700; font-family: monospace;" id="res-detail-id">RES-000000</span>
+                                    </div>
+                                    <div class="flex-between">
+                                        <span class="text-muted">Driver Name:</span>
+                                        <span style="font-weight: 600;" id="res-detail-name">--</span>
+                                    </div>
+                                    <div class="flex-between">
+                                        <span class="text-muted">Vehicle Number:</span>
+                                        <span style="font-weight: 700; color: #60a5fa;" id="res-detail-vehicle">--</span>
+                                    </div>
+                                    <div class="flex-between">
+                                        <span class="text-muted">Phone Contact:</span>
+                                        <span id="res-detail-phone">--</span>
+                                    </div>
+                                    <div class="flex-between">
+                                        <span class="text-muted">Status:</span>
+                                        <span class="badge badge-yellow" id="res-detail-status">ACTIVE</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Technical Coordinates Form -->
+                            <form id="slot-editor-form" style="display: block;">
+                                <div class="form-group mb-2">
+                                    <label for="prop-slot-number" style="font-size: 0.8rem;">Slot Identifier</label>
+                                    <input type="text" id="prop-slot-number" class="form-control form-control-sm" maxlength="10">
+                                </div>
+
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;" class="mb-2">
+                                    <div class="form-group mb-0">
+                                        <label for="prop-x" style="font-size: 0.8rem;">X (%)</label>
+                                        <input type="number" id="prop-x" class="form-control form-control-sm" step="0.01" min="0" max="100">
+                                    </div>
+                                    <div class="form-group mb-0">
+                                        <label for="prop-y" style="font-size: 0.8rem;">Y (%)</label>
+                                        <input type="number" id="prop-y" class="form-control form-control-sm" step="0.01" min="0" max="100">
+                                    </div>
+                                </div>
+
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;" class="mb-3">
+                                    <div class="form-group mb-0">
+                                        <label for="prop-w" style="font-size: 0.8rem;">Width (%)</label>
+                                        <input type="number" id="prop-w" class="form-control form-control-sm" step="0.01" min="0.5" max="100">
+                                    </div>
+                                    <div class="form-group mb-0">
+                                        <label for="prop-h" style="font-size: 0.8rem;">Height (%)</label>
+                                        <input type="number" id="prop-h" class="form-control form-control-sm" step="0.01" min="0.5" max="100">
+                                    </div>
+                                </div>
+
+                                <div class="flex-between" style="gap: 0.5rem;">
+                                    <button type="button" id="btn-delete-slot" class="btn btn-outline btn-sm" style="color: #f87171; border-color: #ef4444;">🗑️ Delete</button>
+                                    <button type="button" id="btn-update-slot" class="btn btn-primary btn-sm">Apply Coords</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All 42 Parking Slots Grid Overview -->
+                <div class="admin-card">
+                    <div class="flex-between mb-3">
+                        <div>
+                            <h3 class="card-title mb-1">42 Parking Slots Overview Grid</h3>
+                            <p class="text-muted" style="font-size: 0.85rem; margin: 0;">Click any slot card to inspect details and live status on the map preview above.</p>
+                        </div>
+                        <div id="slots-count-filtered-tag" class="badge badge-blue">Showing 42 / 42 Slots</div>
+                    </div>
+
+                    <div id="admin-slots-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.8rem;">
+                        <!-- Slot Cards populated via JavaScript -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/admin.js"></script>
+    <script src="/static/js/admin-calibration.js"></script>
+</body>
+</html>

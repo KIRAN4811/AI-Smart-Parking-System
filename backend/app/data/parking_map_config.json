@@ -1,0 +1,459 @@
+{
+  "map_id": "MAP_ZONE_A_42",
+  "area_name": "Main Entrance Parking - 42 Slots Zone",
+  "total_slots": 42,
+  "image_width": 1600,
+  "image_height": 900,
+  "slots": [
+    {
+      "slot_id": "01",
+      "slot_name": "Slot-01",
+      "x_coordinate": 80,
+      "y_coordinate": 72,
+      "width": 92,
+      "height": 99,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "02",
+      "slot_name": "Slot-02",
+      "x_coordinate": 184,
+      "y_coordinate": 72,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "03",
+      "slot_name": "Slot-03",
+      "x_coordinate": 288,
+      "y_coordinate": 72,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "04",
+      "slot_name": "Slot-04",
+      "x_coordinate": 392,
+      "y_coordinate": 72,
+      "width": 92,
+      "height": 99,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "05",
+      "slot_name": "Slot-05",
+      "x_coordinate": 496,
+      "y_coordinate": 72,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "06",
+      "slot_name": "Slot-06",
+      "x_coordinate": 600,
+      "y_coordinate": 72,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "07",
+      "slot_name": "Slot-07",
+      "x_coordinate": 704,
+      "y_coordinate": 72,
+      "width": 92,
+      "height": 99,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "08",
+      "slot_name": "Slot-08",
+      "x_coordinate": 808,
+      "y_coordinate": 72,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "09",
+      "slot_name": "Slot-09",
+      "x_coordinate": 911,
+      "y_coordinate": 72,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "10",
+      "slot_name": "Slot-10",
+      "x_coordinate": 1016,
+      "y_coordinate": 72,
+      "width": 92,
+      "height": 99,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "11",
+      "slot_name": "Slot-11",
+      "x_coordinate": 1392,
+      "y_coordinate": 72,
+      "width": 168,
+      "height": 61,
+      "status": "available"
+    },
+    {
+      "slot_id": "12",
+      "slot_name": "Slot-12",
+      "x_coordinate": 1392,
+      "y_coordinate": 145,
+      "width": 168,
+      "height": 61,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "13",
+      "slot_name": "Slot-13",
+      "x_coordinate": 1392,
+      "y_coordinate": 219,
+      "width": 168,
+      "height": 61,
+      "status": "available"
+    },
+    {
+      "slot_id": "14",
+      "slot_name": "Slot-14",
+      "x_coordinate": 1392,
+      "y_coordinate": 293,
+      "width": 168,
+      "height": 61,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "15",
+      "slot_name": "Slot-15",
+      "x_coordinate": 1392,
+      "y_coordinate": 367,
+      "width": 168,
+      "height": 61,
+      "status": "available"
+    },
+    {
+      "slot_id": "16",
+      "slot_name": "Slot-16",
+      "x_coordinate": 1392,
+      "y_coordinate": 441,
+      "width": 168,
+      "height": 61,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "17",
+      "slot_name": "Slot-17",
+      "x_coordinate": 1392,
+      "y_coordinate": 514,
+      "width": 168,
+      "height": 61,
+      "status": "available"
+    },
+    {
+      "slot_id": "18",
+      "slot_name": "Slot-18",
+      "x_coordinate": 1392,
+      "y_coordinate": 588,
+      "width": 168,
+      "height": 61,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "19",
+      "slot_name": "Slot-19",
+      "x_coordinate": 1392,
+      "y_coordinate": 662,
+      "width": 168,
+      "height": 61,
+      "status": "available"
+    },
+    {
+      "slot_id": "20",
+      "slot_name": "Slot-20",
+      "x_coordinate": 1392,
+      "y_coordinate": 736,
+      "width": 168,
+      "height": 61,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "21",
+      "slot_name": "Slot-21",
+      "x_coordinate": 80,
+      "y_coordinate": 279,
+      "width": 92,
+      "height": 99,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "22",
+      "slot_name": "Slot-22",
+      "x_coordinate": 184,
+      "y_coordinate": 279,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "23",
+      "slot_name": "Slot-23",
+      "x_coordinate": 288,
+      "y_coordinate": 279,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "24",
+      "slot_name": "Slot-24",
+      "x_coordinate": 392,
+      "y_coordinate": 279,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "25",
+      "slot_name": "Slot-25",
+      "x_coordinate": 496,
+      "y_coordinate": 279,
+      "width": 92,
+      "height": 99,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "26",
+      "slot_name": "Slot-26",
+      "x_coordinate": 600,
+      "y_coordinate": 279,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "27",
+      "slot_name": "Slot-27",
+      "x_coordinate": 704,
+      "y_coordinate": 279,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "28",
+      "slot_name": "Slot-28",
+      "x_coordinate": 808,
+      "y_coordinate": 279,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "29",
+      "slot_name": "Slot-29",
+      "x_coordinate": 911,
+      "y_coordinate": 279,
+      "width": 92,
+      "height": 99,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "30",
+      "slot_name": "Slot-30",
+      "x_coordinate": 1016,
+      "y_coordinate": 279,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "31",
+      "slot_name": "Slot-31",
+      "x_coordinate": 80,
+      "y_coordinate": 468,
+      "width": 92,
+      "height": 99,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "32",
+      "slot_name": "Slot-32",
+      "x_coordinate": 184,
+      "y_coordinate": 468,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "33",
+      "slot_name": "Slot-33",
+      "x_coordinate": 288,
+      "y_coordinate": 468,
+      "width": 92,
+      "height": 99,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "34",
+      "slot_name": "Slot-34",
+      "x_coordinate": 392,
+      "y_coordinate": 468,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "35",
+      "slot_name": "Slot-35",
+      "x_coordinate": 496,
+      "y_coordinate": 468,
+      "width": 92,
+      "height": 99,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "36",
+      "slot_name": "Slot-36",
+      "x_coordinate": 600,
+      "y_coordinate": 468,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "37",
+      "slot_name": "Slot-37",
+      "x_coordinate": 704,
+      "y_coordinate": 468,
+      "width": 92,
+      "height": 99,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "38",
+      "slot_name": "Slot-38",
+      "x_coordinate": 808,
+      "y_coordinate": 468,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "39",
+      "slot_name": "Slot-39",
+      "x_coordinate": 911,
+      "y_coordinate": 468,
+      "width": 92,
+      "height": 99,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "40",
+      "slot_name": "Slot-40",
+      "x_coordinate": 1016,
+      "y_coordinate": 468,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "41",
+      "slot_name": "Slot-41",
+      "x_coordinate": 80,
+      "y_coordinate": 702,
+      "width": 92,
+      "height": 99,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "42",
+      "slot_name": "Slot-42",
+      "x_coordinate": 184,
+      "y_coordinate": 702,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "43",
+      "slot_name": "Slot-43",
+      "x_coordinate": 288,
+      "y_coordinate": 702,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "44",
+      "slot_name": "Slot-44",
+      "x_coordinate": 392,
+      "y_coordinate": 702,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "45",
+      "slot_name": "Slot-45",
+      "x_coordinate": 496,
+      "y_coordinate": 702,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "46",
+      "slot_name": "Slot-46",
+      "x_coordinate": 600,
+      "y_coordinate": 702,
+      "width": 92,
+      "height": 99,
+      "status": "occupied"
+    },
+    {
+      "slot_id": "47",
+      "slot_name": "Slot-47",
+      "x_coordinate": 704,
+      "y_coordinate": 702,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "48",
+      "slot_name": "Slot-48",
+      "x_coordinate": 808,
+      "y_coordinate": 702,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "49",
+      "slot_name": "Slot-49",
+      "x_coordinate": 911,
+      "y_coordinate": 702,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    },
+    {
+      "slot_id": "50",
+      "slot_name": "Slot-50",
+      "x_coordinate": 1016,
+      "y_coordinate": 702,
+      "width": 92,
+      "height": 99,
+      "status": "available"
+    }
+  ]
+}

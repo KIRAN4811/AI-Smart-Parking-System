@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - SmartPark AI</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="admin-body">
+    <div class="admin-auth-container">
+        <div class="admin-auth-card">
+            <div class="admin-auth-header">
+                <a href="/" class="logo-brand">
+                    <div class="logo-icon">🔑</div>
+                    <div class="logo-text">Admin <span>Portal</span></div>
+                </a>
+                <p class="text-muted mt-1" style="font-size: 0.9rem;">Sign in to access management controls & analytics</p>
+            </div>
+
+            <form id="admin-login-form">
+                <div id="login-error-message" style="display: none; background-color: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #f87171; padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.875rem; margin-bottom: 1.25rem;"></div>
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Enter admin username" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <div class="flex-between mb-1">
+                        <label for="password" style="margin-bottom: 0;">Password</label>
+                        <a href="#" class="forgot-link">Forgot Password?</a>
+                    </div>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+
+                <button type="submit" id="btn-login-submit" class="btn btn-primary btn-block btn-lg mt-3">Sign In</button>
+            </form>
+
+            <div class="text-center mt-4">
+                <a href="/" style="color: var(--text-muted); font-size: 0.875rem; text-decoration: none;">← Back to Home Page</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/admin.js"></script>
+    <script src="/static/js/auth.js"></script>
+</body>
+</html>
+

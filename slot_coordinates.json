@@ -1,0 +1,1565 @@
+{
+    "metadata": {
+        "image_name": "parking_map.png",
+        "image_width": 1254,
+        "image_height": 1254,
+        "total_slots": 42,
+        "calibrated_at": "2026-08-02T06:17:55.876911+00:00"
+    },
+    "slots": [
+        {
+            "slot_id": 1,
+            "points": [
+                [
+                    181,
+                    136
+                ],
+                [
+                    247,
+                    139
+                ],
+                [
+                    246,
+                    280
+                ],
+                [
+                    182,
+                    281
+                ]
+            ],
+            "center": [
+                214.0,
+                209.0
+            ],
+            "width": 145.0,
+            "height": 65.98,
+            "angle": 89.6,
+            "area": 9295.0,
+            "bounding_box": [
+                181,
+                136,
+                66,
+                145
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 2,
+            "points": [
+                [
+                    251,
+                    137
+                ],
+                [
+                    312,
+                    139
+                ],
+                [
+                    311,
+                    279
+                ],
+                [
+                    249,
+                    278
+                ]
+            ],
+            "center": [
+                280.75,
+                208.25
+            ],
+            "width": 141.13,
+            "height": 62.01,
+            "angle": -89.19,
+            "area": 8643.0,
+            "bounding_box": [
+                249,
+                137,
+                63,
+                142
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 3,
+            "points": [
+                [
+                    317,
+                    137
+                ],
+                [
+                    379,
+                    139
+                ],
+                [
+                    377,
+                    279
+                ],
+                [
+                    315,
+                    278
+                ]
+            ],
+            "center": [
+                347.0,
+                208.25
+            ],
+            "width": 141.13,
+            "height": 62.02,
+            "angle": -89.18,
+            "area": 8714.0,
+            "bounding_box": [
+                315,
+                137,
+                64,
+                142
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 4,
+            "points": [
+                [
+                    383,
+                    138
+                ],
+                [
+                    446,
+                    140
+                ],
+                [
+                    444,
+                    279
+                ],
+                [
+                    382,
+                    278
+                ]
+            ],
+            "center": [
+                413.75,
+                208.75
+            ],
+            "width": 140.11,
+            "height": 63.02,
+            "angle": -89.18,
+            "area": 8721.0,
+            "bounding_box": [
+                382,
+                138,
+                64,
+                141
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 5,
+            "points": [
+                [
+                    449,
+                    138
+                ],
+                [
+                    511,
+                    139
+                ],
+                [
+                    509,
+                    279
+                ],
+                [
+                    448,
+                    278
+                ]
+            ],
+            "center": [
+                479.25,
+                208.5
+            ],
+            "width": 140.13,
+            "height": 62.01,
+            "angle": -89.18,
+            "area": 8611.5,
+            "bounding_box": [
+                448,
+                138,
+                63,
+                141
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 6,
+            "points": [
+                [
+                    515,
+                    138
+                ],
+                [
+                    576,
+                    139
+                ],
+                [
+                    575,
+                    279
+                ],
+                [
+                    514,
+                    278
+                ]
+            ],
+            "center": [
+                545.0,
+                208.5
+            ],
+            "width": 140.57,
+            "height": 61.01,
+            "angle": -89.59,
+            "area": 8541.0,
+            "bounding_box": [
+                514,
+                138,
+                62,
+                141
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 7,
+            "points": [
+                [
+                    580,
+                    138
+                ],
+                [
+                    642,
+                    139
+                ],
+                [
+                    640,
+                    279
+                ],
+                [
+                    579,
+                    278
+                ]
+            ],
+            "center": [
+                610.25,
+                208.5
+            ],
+            "width": 140.13,
+            "height": 62.01,
+            "angle": -89.18,
+            "area": 8611.5,
+            "bounding_box": [
+                579,
+                138,
+                63,
+                141
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 8,
+            "points": [
+                [
+                    646,
+                    138
+                ],
+                [
+                    708,
+                    139
+                ],
+                [
+                    706,
+                    279
+                ],
+                [
+                    644,
+                    277
+                ]
+            ],
+            "center": [
+                676.0,
+                208.25
+            ],
+            "width": 140.12,
+            "height": 62.02,
+            "angle": -89.18,
+            "area": 8652.0,
+            "bounding_box": [
+                644,
+                138,
+                64,
+                141
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 9,
+            "points": [
+                [
+                    712,
+                    138
+                ],
+                [
+                    775,
+                    139
+                ],
+                [
+                    774,
+                    279
+                ],
+                [
+                    711,
+                    278
+                ]
+            ],
+            "center": [
+                743.0,
+                208.5
+            ],
+            "width": 140.55,
+            "height": 63.01,
+            "angle": -89.59,
+            "area": 8821.0,
+            "bounding_box": [
+                711,
+                138,
+                64,
+                141
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 10,
+            "points": [
+                [
+                    779,
+                    138
+                ],
+                [
+                    842,
+                    140
+                ],
+                [
+                    840,
+                    279
+                ],
+                [
+                    778,
+                    278
+                ]
+            ],
+            "center": [
+                809.75,
+                208.75
+            ],
+            "width": 140.11,
+            "height": 63.02,
+            "angle": -89.18,
+            "area": 8721.0,
+            "bounding_box": [
+                778,
+                138,
+                64,
+                141
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 11,
+            "points": [
+                [
+                    845,
+                    138
+                ],
+                [
+                    905,
+                    139
+                ],
+                [
+                    904,
+                    279
+                ],
+                [
+                    844,
+                    278
+                ]
+            ],
+            "center": [
+                874.5,
+                208.5
+            ],
+            "width": 140.57,
+            "height": 60.01,
+            "angle": -89.59,
+            "area": 8401.0,
+            "bounding_box": [
+                844,
+                138,
+                61,
+                141
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 12,
+            "points": [
+                [
+                    909,
+                    138
+                ],
+                [
+                    970,
+                    139
+                ],
+                [
+                    968,
+                    279
+                ],
+                [
+                    908,
+                    278
+                ]
+            ],
+            "center": [
+                938.75,
+                208.5
+            ],
+            "width": 140.14,
+            "height": 61.01,
+            "angle": -89.18,
+            "area": 8471.5,
+            "bounding_box": [
+                908,
+                138,
+                62,
+                141
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 13,
+            "points": [
+                [
+                    974,
+                    138
+                ],
+                [
+                    1033,
+                    139
+                ],
+                [
+                    1031,
+                    279
+                ],
+                [
+                    973,
+                    278
+                ]
+            ],
+            "center": [
+                1002.75,
+                208.5
+            ],
+            "width": 140.17,
+            "height": 59.01,
+            "angle": -89.18,
+            "area": 8191.5,
+            "bounding_box": [
+                973,
+                138,
+                60,
+                141
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 14,
+            "points": [
+                [
+                    1037,
+                    138
+                ],
+                [
+                    1094,
+                    139
+                ],
+                [
+                    1093,
+                    279
+                ],
+                [
+                    1035,
+                    277
+                ]
+            ],
+            "center": [
+                1064.75,
+                208.25
+            ],
+            "width": 140.18,
+            "height": 58.02,
+            "angle": -89.18,
+            "area": 8023.5,
+            "bounding_box": [
+                1035,
+                138,
+                59,
+                141
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 15,
+            "points": [
+                [
+                    181,
+                    543
+                ],
+                [
+                    243,
+                    544
+                ],
+                [
+                    241,
+                    692
+                ],
+                [
+                    180,
+                    691
+                ]
+            ],
+            "center": [
+                211.25,
+                617.5
+            ],
+            "width": 148.18,
+            "height": 62.01,
+            "angle": -89.23,
+            "area": 9103.5,
+            "bounding_box": [
+                180,
+                543,
+                63,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 16,
+            "points": [
+                [
+                    247,
+                    543
+                ],
+                [
+                    309,
+                    544
+                ],
+                [
+                    307,
+                    692
+                ],
+                [
+                    245,
+                    691
+                ]
+            ],
+            "center": [
+                277.0,
+                617.5
+            ],
+            "width": 148.18,
+            "height": 62.01,
+            "angle": -89.23,
+            "area": 9178.0,
+            "bounding_box": [
+                245,
+                543,
+                64,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 17,
+            "points": [
+                [
+                    313,
+                    543
+                ],
+                [
+                    376,
+                    545
+                ],
+                [
+                    374,
+                    692
+                ],
+                [
+                    311,
+                    691
+                ]
+            ],
+            "center": [
+                343.5,
+                617.75
+            ],
+            "width": 148.16,
+            "height": 63.02,
+            "angle": -89.22,
+            "area": 9295.5,
+            "bounding_box": [
+                311,
+                543,
+                65,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 18,
+            "points": [
+                [
+                    380,
+                    543
+                ],
+                [
+                    442,
+                    544
+                ],
+                [
+                    440,
+                    692
+                ],
+                [
+                    378,
+                    691
+                ]
+            ],
+            "center": [
+                410.0,
+                617.5
+            ],
+            "width": 148.18,
+            "height": 62.01,
+            "angle": -89.23,
+            "area": 9178.0,
+            "bounding_box": [
+                378,
+                543,
+                64,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 19,
+            "points": [
+                [
+                    446,
+                    543
+                ],
+                [
+                    507,
+                    544
+                ],
+                [
+                    506,
+                    692
+                ],
+                [
+                    444,
+                    690
+                ]
+            ],
+            "center": [
+                475.75,
+                617.25
+            ],
+            "width": 148.17,
+            "height": 62.02,
+            "angle": -89.22,
+            "area": 9073.5,
+            "bounding_box": [
+                444,
+                543,
+                63,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 20,
+            "points": [
+                [
+                    511,
+                    543
+                ],
+                [
+                    573,
+                    544
+                ],
+                [
+                    572,
+                    692
+                ],
+                [
+                    510,
+                    691
+                ]
+            ],
+            "center": [
+                541.5,
+                617.5
+            ],
+            "width": 148.58,
+            "height": 62.01,
+            "angle": -89.61,
+            "area": 9177.0,
+            "bounding_box": [
+                510,
+                543,
+                63,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 21,
+            "points": [
+                [
+                    577,
+                    543
+                ],
+                [
+                    640,
+                    545
+                ],
+                [
+                    638,
+                    692
+                ],
+                [
+                    576,
+                    691
+                ]
+            ],
+            "center": [
+                607.75,
+                617.75
+            ],
+            "width": 148.16,
+            "height": 63.02,
+            "angle": -89.22,
+            "area": 9221.0,
+            "bounding_box": [
+                576,
+                543,
+                64,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 22,
+            "points": [
+                [
+                    643,
+                    543
+                ],
+                [
+                    705,
+                    544
+                ],
+                [
+                    704,
+                    692
+                ],
+                [
+                    642,
+                    691
+                ]
+            ],
+            "center": [
+                673.5,
+                617.5
+            ],
+            "width": 148.58,
+            "height": 62.01,
+            "angle": -89.61,
+            "area": 9177.0,
+            "bounding_box": [
+                642,
+                543,
+                63,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 23,
+            "points": [
+                [
+                    710,
+                    543
+                ],
+                [
+                    772,
+                    544
+                ],
+                [
+                    771,
+                    692
+                ],
+                [
+                    708,
+                    691
+                ]
+            ],
+            "center": [
+                740.25,
+                617.5
+            ],
+            "width": 148.16,
+            "height": 63.01,
+            "angle": -89.23,
+            "area": 9251.5,
+            "bounding_box": [
+                708,
+                543,
+                64,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 24,
+            "points": [
+                [
+                    776,
+                    543
+                ],
+                [
+                    839,
+                    544
+                ],
+                [
+                    837,
+                    692
+                ],
+                [
+                    775,
+                    691
+                ]
+            ],
+            "center": [
+                806.75,
+                617.5
+            ],
+            "width": 148.16,
+            "height": 63.01,
+            "angle": -89.23,
+            "area": 9251.5,
+            "bounding_box": [
+                775,
+                543,
+                64,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 25,
+            "points": [
+                [
+                    843,
+                    543
+                ],
+                [
+                    904,
+                    544
+                ],
+                [
+                    903,
+                    692
+                ],
+                [
+                    841,
+                    690
+                ]
+            ],
+            "center": [
+                872.75,
+                617.25
+            ],
+            "width": 148.17,
+            "height": 62.02,
+            "angle": -89.22,
+            "area": 9073.5,
+            "bounding_box": [
+                841,
+                543,
+                63,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 26,
+            "points": [
+                [
+                    908,
+                    543
+                ],
+                [
+                    970,
+                    544
+                ],
+                [
+                    968,
+                    692
+                ],
+                [
+                    907,
+                    691
+                ]
+            ],
+            "center": [
+                938.25,
+                617.5
+            ],
+            "width": 148.18,
+            "height": 62.01,
+            "angle": -89.23,
+            "area": 9103.5,
+            "bounding_box": [
+                907,
+                543,
+                63,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 27,
+            "points": [
+                [
+                    974,
+                    543
+                ],
+                [
+                    1032,
+                    544
+                ],
+                [
+                    1031,
+                    692
+                ],
+                [
+                    972,
+                    690
+                ]
+            ],
+            "center": [
+                1002.25,
+                617.25
+            ],
+            "width": 148.21,
+            "height": 59.02,
+            "angle": -89.22,
+            "area": 8631.0,
+            "bounding_box": [
+                972,
+                543,
+                60,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 28,
+            "points": [
+                [
+                    1036,
+                    543
+                ],
+                [
+                    1094,
+                    544
+                ],
+                [
+                    1093,
+                    692
+                ],
+                [
+                    1035,
+                    691
+                ]
+            ],
+            "center": [
+                1064.5,
+                617.5
+            ],
+            "width": 148.61,
+            "height": 58.01,
+            "angle": -89.61,
+            "area": 8585.0,
+            "bounding_box": [
+                1035,
+                543,
+                59,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 29,
+            "points": [
+                [
+                    175,
+                    949
+                ],
+                [
+                    239,
+                    951
+                ],
+                [
+                    237,
+                    1098
+                ],
+                [
+                    174,
+                    1097
+                ]
+            ],
+            "center": [
+                206.25,
+                1023.75
+            ],
+            "width": 148.14,
+            "height": 64.02,
+            "angle": -89.22,
+            "area": 9368.5,
+            "bounding_box": [
+                174,
+                949,
+                65,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 30,
+            "points": [
+                [
+                    243,
+                    949
+                ],
+                [
+                    306,
+                    951
+                ],
+                [
+                    304,
+                    1098
+                ],
+                [
+                    241,
+                    1097
+                ]
+            ],
+            "center": [
+                273.5,
+                1023.75
+            ],
+            "width": 148.16,
+            "height": 63.02,
+            "angle": -89.22,
+            "area": 9295.5,
+            "bounding_box": [
+                241,
+                949,
+                65,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 31,
+            "points": [
+                [
+                    310,
+                    949
+                ],
+                [
+                    373,
+                    951
+                ],
+                [
+                    370,
+                    1099
+                ],
+                [
+                    308,
+                    1097
+                ]
+            ],
+            "center": [
+                340.25,
+                1024.0
+            ],
+            "width": 148.75,
+            "height": 63.03,
+            "angle": -88.84,
+            "area": 9255.0,
+            "bounding_box": [
+                308,
+                949,
+                65,
+                150
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 32,
+            "points": [
+                [
+                    377,
+                    949
+                ],
+                [
+                    439,
+                    950
+                ],
+                [
+                    438,
+                    1098
+                ],
+                [
+                    375,
+                    1097
+                ]
+            ],
+            "center": [
+                407.25,
+                1023.5
+            ],
+            "width": 148.16,
+            "height": 63.01,
+            "angle": -89.23,
+            "area": 9251.5,
+            "bounding_box": [
+                375,
+                949,
+                64,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 33,
+            "points": [
+                [
+                    443,
+                    949
+                ],
+                [
+                    506,
+                    950
+                ],
+                [
+                    504,
+                    1099
+                ],
+                [
+                    442,
+                    1097
+                ]
+            ],
+            "center": [
+                473.75,
+                1023.75
+            ],
+            "width": 149.17,
+            "height": 63.01,
+            "angle": -89.23,
+            "area": 9283.5,
+            "bounding_box": [
+                442,
+                949,
+                64,
+                150
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 34,
+            "points": [
+                [
+                    510,
+                    949
+                ],
+                [
+                    573,
+                    950
+                ],
+                [
+                    572,
+                    1098
+                ],
+                [
+                    508,
+                    1097
+                ]
+            ],
+            "center": [
+                540.75,
+                1023.5
+            ],
+            "width": 148.15,
+            "height": 64.01,
+            "angle": -89.23,
+            "area": 9399.5,
+            "bounding_box": [
+                508,
+                949,
+                65,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 35,
+            "points": [
+                [
+                    577,
+                    949
+                ],
+                [
+                    640,
+                    950
+                ],
+                [
+                    639,
+                    1098
+                ],
+                [
+                    576,
+                    1097
+                ]
+            ],
+            "center": [
+                608.0,
+                1023.5
+            ],
+            "width": 148.58,
+            "height": 63.01,
+            "angle": -89.61,
+            "area": 9325.0,
+            "bounding_box": [
+                576,
+                949,
+                64,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 36,
+            "points": [
+                [
+                    644,
+                    949
+                ],
+                [
+                    707,
+                    950
+                ],
+                [
+                    705,
+                    1098
+                ],
+                [
+                    643,
+                    1097
+                ]
+            ],
+            "center": [
+                674.75,
+                1023.5
+            ],
+            "width": 148.16,
+            "height": 63.01,
+            "angle": -89.23,
+            "area": 9251.5,
+            "bounding_box": [
+                643,
+                949,
+                64,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 37,
+            "points": [
+                [
+                    711,
+                    949
+                ],
+                [
+                    773,
+                    950
+                ],
+                [
+                    771,
+                    1098
+                ],
+                [
+                    709,
+                    1097
+                ]
+            ],
+            "center": [
+                741.0,
+                1023.5
+            ],
+            "width": 148.18,
+            "height": 62.01,
+            "angle": -89.23,
+            "area": 9178.0,
+            "bounding_box": [
+                709,
+                949,
+                64,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 38,
+            "points": [
+                [
+                    777,
+                    949
+                ],
+                [
+                    839,
+                    950
+                ],
+                [
+                    836,
+                    1099
+                ],
+                [
+                    775,
+                    1097
+                ]
+            ],
+            "center": [
+                806.75,
+                1023.75
+            ],
+            "width": 149.03,
+            "height": 62.01,
+            "angle": -88.85,
+            "area": 9136.5,
+            "bounding_box": [
+                775,
+                949,
+                64,
+                150
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 39,
+            "points": [
+                [
+                    843,
+                    949
+                ],
+                [
+                    903,
+                    950
+                ],
+                [
+                    902,
+                    1098
+                ],
+                [
+                    841,
+                    1097
+                ]
+            ],
+            "center": [
+                872.25,
+                1023.5
+            ],
+            "width": 148.19,
+            "height": 61.01,
+            "angle": -89.23,
+            "area": 8955.5,
+            "bounding_box": [
+                841,
+                949,
+                62,
+                149
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 40,
+            "points": [
+                [
+                    907,
+                    949
+                ],
+                [
+                    968,
+                    950
+                ],
+                [
+                    965,
+                    1099
+                ],
+                [
+                    906,
+                    1097
+                ]
+            ],
+            "center": [
+                936.5,
+                1023.75
+            ],
+            "width": 149.03,
+            "height": 61.01,
+            "angle": -88.85,
+            "area": 8913.0,
+            "bounding_box": [
+                906,
+                949,
+                62,
+                150
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 41,
+            "points": [
+                [
+                    972,
+                    949
+                ],
+                [
+                    1031,
+                    950
+                ],
+                [
+                    1029,
+                    1099
+                ],
+                [
+                    971,
+                    1097
+                ]
+            ],
+            "center": [
+                1000.75,
+                1023.75
+            ],
+            "width": 149.22,
+            "height": 59.01,
+            "angle": -89.23,
+            "area": 8689.5,
+            "bounding_box": [
+                971,
+                949,
+                60,
+                150
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        },
+        {
+            "slot_id": 42,
+            "points": [
+                [
+                    1035,
+                    949
+                ],
+                [
+                    1092,
+                    950
+                ],
+                [
+                    1090,
+                    1099
+                ],
+                [
+                    1033,
+                    1097
+                ]
+            ],
+            "center": [
+                1062.5,
+                1023.75
+            ],
+            "width": 149.24,
+            "height": 57.02,
+            "angle": -89.23,
+            "area": 8467.5,
+            "bounding_box": [
+                1033,
+                949,
+                59,
+                150
+            ],
+            "orientation": "VERTICAL",
+            "is_valid": true
+        }
+    ]
+}

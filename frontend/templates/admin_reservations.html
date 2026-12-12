@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservations Management - SmartPark AI</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="/admin/dashboard" class="sidebar-brand">
+                    <div class="logo-icon">🅿️</div>
+                    <div>SmartPark <span>Admin</span></div>
+                </a>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="/admin/dashboard" class="sidebar-link">
+                    <span>📊</span> Overview Dashboard
+                </a>
+                <a href="/admin/parking-management" class="sidebar-link">
+                    <span>🅿️</span> Parking Management
+                </a>
+                <a href="/admin/reservations" class="sidebar-link active">
+                    <span>📅</span> Reservations Overview
+                </a>
+                <a href="/admin/reports" class="sidebar-link">
+                    <span>📈</span> Reports & Analytics
+                </a>
+                <a href="/admin/settings" class="sidebar-link">
+                    <span>⚙️</span> System Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" id="btn-logout" class="btn btn-outline btn-block">
+                    <span>🚪</span> Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="admin-content">
+            <!-- Top Navbar -->
+            <header class="admin-navbar">
+                <div class="flex-between" style="width: 100%;">
+                    <div class="flex-between" style="gap: 1rem;">
+                        <button class="nav-toggle" id="sidebar-toggle" style="display: inline-block;">☰</button>
+                        <div class="admin-title-area">
+                            <h2>Driver Reservations Management</h2>
+                        </div>
+                    </div>
+
+                    <div class="admin-user-profile">
+                        <div class="user-avatar">A</div>
+                        <div>
+                            <div class="user-name">System Admin</div>
+                            <div class="user-role">Administrator</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Body -->
+            <main class="admin-page-body">
+                <!-- Stat Cards -->
+                <div class="admin-metrics-grid mb-4">
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.85rem; font-weight: 600;">TOTAL RESERVATIONS</div>
+                        <div id="stat-res-total" style="font-size: 2rem; font-weight: 800;">-</div>
+                        <div class="badge badge-blue mt-1">All Time</div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.85rem; font-weight: 600;">CONFIRMED & ACTIVE</div>
+                        <div id="stat-res-confirmed" style="font-size: 2rem; font-weight: 800; color: #34d399;">-</div>
+                        <div class="badge badge-green mt-1">Confirmed</div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.85rem; font-weight: 600;">PENDING APPROVAL</div>
+                        <div id="stat-res-pending" style="font-size: 2rem; font-weight: 800; color: #fbbf24;">-</div>
+                        <div class="badge badge-yellow mt-1">Pending</div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.85rem; font-weight: 600;">CANCELLED / EXPIRED</div>
+                        <div id="stat-res-cancelled" style="font-size: 2rem; font-weight: 800; color: #f87171;">-</div>
+                        <div class="badge badge-red mt-1">Inactive</div>
+                    </div>
+                </div>
+
+                <!-- Control Bar & Search Filters -->
+                <div class="admin-card mb-4">
+                    <div class="filter-controls-grid">
+                        <div class="form-group mb-0" style="flex: 2;">
+                            <label for="res-search-input" class="form-label" style="font-size: 0.8rem;">Search Reservations</label>
+                            <input type="text" id="res-search-input" class="form-control" placeholder="Search by Code, Driver Name, Vehicle No, or Slot...">
+                        </div>
+
+                        <div class="form-group mb-0" style="flex: 1;">
+                            <label for="res-status-filter" class="form-label" style="font-size: 0.8rem;">Status Filter</label>
+                            <select id="res-status-filter" class="form-control">
+                                <option value="ALL">All Statuses</option>
+                                <option value="PENDING">Pending</option>
+                                <option value="CONFIRMED">Confirmed</option>
+                                <option value="COMPLETED">Completed</option>
+                                <option value="CANCELLED">Cancelled</option>
+                                <option value="EXPIRED">Expired</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group mb-0" style="flex: 1;">
+                            <label for="res-sort-select" class="form-label" style="font-size: 0.8rem;">Sort By</label>
+                            <select id="res-sort-select" class="form-control">
+                                <option value="created_at">Booking Time (Newest)</option>
+                                <option value="start_time">Arrival Time</option>
+                                <option value="expiry_time">Exit Time</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group mb-0" style="display: flex; align-items: flex-end;">
+                            <button type="button" id="btn-refresh-reservations" class="btn btn-primary btn-block">
+                                🔄 Refresh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Card -->
+                <div class="admin-card">
+                    <div class="flex-between mb-3">
+                        <h3 class="card-title">Driver Reservations Ledger</h3>
+                        <span id="reservation-count-tag" class="text-muted" style="font-size: 0.9rem;">Loading records...</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Reservation ID</th>
+                                    <th>Driver Name</th>
+                                    <th>Vehicle Number</th>
+                                    <th>Parking Slot</th>
+                                    <th>Booking Time</th>
+                                    <th>Arrival Time</th>
+                                    <th>Exit Time</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reservations-table-body">
+                                <tr>
+                                    <td colspan="9" class="text-center py-4">Loading driver reservations...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Reservation Detail Modal -->
+    <div class="modal-overlay" id="reservation-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-res-title">Reservation Details</h3>
+                <button type="button" class="modal-close" id="modal-res-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-res-body">
+                <!-- Content populated via JavaScript -->
+            </div>
+            <div class="modal-footer" id="modal-res-footer">
+                <button type="button" class="btn btn-outline" id="modal-btn-close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

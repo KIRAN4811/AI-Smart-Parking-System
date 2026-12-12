@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixed Parking Map – AI-Based Smart Parking Guidance & Reservation System</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/pages.css">
+    <link rel="stylesheet" href="/static/css/parking-map.css?v=5.4.0">
+</head>
+
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="container">
+            <a href="/" class="logo-brand">
+                <div class="logo-icon">🅿️</div>
+                <div class="logo-text">AI-Based Smart Parking Guidance & Reservation System</div>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/upload">Upload</a></li>
+                <li><a href="/results">Results</a></li>
+                <li><a href="/parking-map" class="active">Parking Map</a></li>
+                <li><a href="/admin/login" class="btn btn-outline">Admin Login</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="main-wrapper parking-map-wrapper">
+        <div class="container">
+            <!-- Multi-Zone & Camera Selector Bar -->
+            <div class="zone-selector-card"
+                style="background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(51, 65, 85, 0.6); border-radius: 12px; padding: 1rem 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span style="font-weight: 700; color: #f8fafc; font-size: 1.05rem;">📍 Select Parking Zone:</span>
+                    <select id="parking-zone-select" onchange="switchParkingZone(this.value)"
+                        style="background: #0f172a; color: #38bdf8; border: 1px solid #0284c7; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer;">
+                        <!-- Dynamically populated from GET /api/zones -->
+                        <option value="1">Zone A - Main Lot (CAM-01)</option>
+                    </select>
+                </div>
+                <div
+                    style="display: flex; align-items: center; gap: 0.75rem; background: rgba(15, 23, 42, 0.8); border: 1px solid #334155; padding: 0.4rem 0.9rem; border-radius: 20px;">
+                    <span id="camera-status-dot"
+                        style="width: 10px; height: 10px; border-radius: 50%; background-color: #22c55e; box-shadow: 0 0 8px #22c55e;"></span>
+                    <span id="camera-status-text" style="font-size: 0.85rem; font-weight: 700; color: #f8fafc;">CAM-01
+                        ONLINE</span>
+                </div>
+            </div>
+
+            <!-- Single Legend & Statistics Panel -->
+            <div class="map-control-panel" style="justify-content: center;">
+                <div class="legend-group">
+                    <div class="legend-badge">
+                        <span class="legend-indicator blue"></span>
+                        <span>Available:</span>
+                        <span class="legend-counter blue-text" id="map-available-count">--</span>
+                    </div>
+                    <div class="legend-badge">
+                        <span class="legend-indicator red"></span>
+                        <span>Occupied:</span>
+                        <span class="legend-counter red-text" id="map-occupied-count">--</span>
+                    </div>
+                    <div class="legend-badge">
+                        <span class="legend-indicator amber"></span>
+                        <span>Reserved:</span>
+                        <span class="legend-counter amber-text" id="map-reserved-count">0</span>
+                    </div>
+                    <div class="legend-badge">
+                        <span style="color: #fbbf24; font-weight: bold;">⭐ Recommended:</span>
+                        <span class="legend-counter" id="guidance-recommended-slot"
+                            style="color: #fbbf24; font-weight: bold;">--</span>
+                    </div>
+                    <div class="legend-badge">
+                        <span>Total Slots:</span>
+                        <span class="legend-counter" id="map-total-count" style="color: #cbd5e1;">42</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Smart Parking Guidance Banner Card -->
+            <div class="guidance-banner-card"
+                style="background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 12px; padding: 1rem 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div
+                        style="background: rgba(251, 191, 36, 0.2); border: 1px solid #fbbf24; border-radius: 50%; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;">
+                        ⭐</div>
+                    <div>
+                        <div
+                            style="font-size: 0.85rem; text-transform: uppercase; color: #fbbf24; letter-spacing: 0.05em; font-weight: 700;">
+                            Smart Guidance System</div>
+                        <div id="guidance-reason" style="color: #f8fafc; font-weight: 600; font-size: 1.05rem;">
+                            Calculating optimal parking slot...</div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <span style="font-size: 0.85rem; color: #94a3b8;">Strategy:</span>
+                    <select id="guidance-strategy-select" onchange="loadParkingRecommendation(this.value)"
+                        style="background: #0f172a; color: #f8fafc; border: 1px solid #334155; padding: 0.4rem 0.8rem; border-radius: 6px; font-weight: 600;">
+                        <option value="nearest">Nearest Entrance</option>
+                        <option value="sequential">Lowest Number</option>
+                        <option value="zone_priority">Priority Zone A</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Single Parking Map Viewport Container -->
+            <div class="map-wrapper-card">
+                <div class="fixed-map-viewport">
+                    <!-- Layer 1: Immutable Background Map Image -->
+                    <img src="/static/images/parking_map.png" class="fixed-map-bg-image"
+                        alt="Fixed Parking Map Background">
+
+                    <!-- Layer 2: Transparent Interactive Overlay Layer -->
+                    <div id="fixed-map-overlay" class="fixed-map-interactive-layer">
+                        <!-- Populated dynamically from SQLite database via parking-map.js -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Standalone Phase 5.2.1 Reservation Modal Component -->
+    <div id="reservation-modal-backdrop" class="modal-backdrop" style="display: none;"
+        onclick="handleBackdropClick(event)">
+        <div class="reservation-modal-card">
+            <div class="modal-header">
+                <div class="modal-title-box">
+                    <span class="modal-header-icon">🅿️</span>
+                    <div>
+                        <h3 class="modal-title">Reserve Parking Slot</h3>
+                        <p class="modal-subtitle">Fill in details to secure your slot</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="closeReservationModal()"
+                    aria-label="Close">&times;</button>
+            </div>
+
+            <form id="reservation-form-ui" onsubmit="handleReservationUISubmit(event)" novalidate>
+                <div class="modal-body">
+                    <!-- Slot Summary Banner -->
+                    <div class="modal-slot-banner">
+                        <div class="banner-item">
+                            <span class="banner-label">Selected Slot</span>
+                            <span class="banner-value highlight" id="modal-slot-display">Slot #--</span>
+                        </div>
+                        <div class="banner-item">
+                            <span class="banner-label">Parking Zone</span>
+                            <span class="banner-value" id="modal-zone-display">Zone A - Main Lot</span>
+                        </div>
+                    </div>
+
+                    <!-- Input Fields -->
+                    <div class="form-group">
+                        <label for="res-user-name" class="form-label">User Name <span
+                                class="required-star">*</span></label>
+                        <input type="text" id="res-user-name" class="form-input" placeholder="Enter your full name"
+                            autocomplete="name">
+                        <div class="field-error-msg" id="err-user-name"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="res-vehicle-number" class="form-label">Vehicle Number <span
+                                class="required-star">*</span></label>
+                        <input type="text" id="res-vehicle-number" class="form-input" placeholder="e.g. AP 39 AB 1234"
+                            maxlength="13" autocomplete="off" style="text-transform: uppercase;">
+                        <div class="field-error-msg" id="err-vehicle-number"></div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="res-phone-number" class="form-label">Phone Number <span
+                                class="required-star">*</span></label>
+                        <input type="tel" id="res-phone-number" class="form-input" placeholder="e.g. 9876543210"
+                            maxlength="10" autocomplete="tel" inputmode="numeric">
+                        <div class="field-error-msg" id="err-phone-number"></div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-modal-cancel" onclick="closeReservationModal()">Cancel</button>
+                    <button type="submit" id="btn-reserve-submit" class="btn-modal-reserve">
+                        <span id="reserve-btn-text">Reserve Slot</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Navigation & Core Application Scripts -->
+    <script src="/static/js/app.js"></script>
+
+    <!-- Single Fixed Parking Map Script -->
+    <script src="/static/js/parking-map.js?v=5.6.0"></script>
+</body>
+
+</html>

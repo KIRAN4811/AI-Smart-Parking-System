@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Parking Map & Reservation</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/driver.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container flex-between">
+            <div class="logo">🅿️ SmartPark AI</div>
+            <nav class="nav-links">
+                <a href="/">Home</a>
+                <a href="/driver/parking" class="active">Driver Parking Map</a>
+                <a href="/admin/login" class="btn btn-outline">Admin Portal</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page-content">
+        <h2>Live Parking Availability Map</h2>
+        <p class="section-desc">Select an available blue slot to initiate a reservation.</p>
+
+        <!-- Stats Overview Bar (Version 1: AVAILABLE = Blue, OCCUPIED = Red) -->
+        <div class="stats-bar flex-between">
+            <div class="stat-badge stat-blue">Available: <span id="count-available">--</span></div>
+            <div class="stat-badge stat-red">Occupied: <span id="count-occupied">--</span></div>
+        </div>
+
+        <!-- Parking Grid Visualizer Container -->
+        <div class="parking-map-wrapper">
+            <div id="parking-grid" class="parking-grid">
+                <!-- Dynamic Slots injected by driver.js -->
+                <p class="placeholder-text">Loading live parking lot layout...</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/driver.js"></script>
+</body>
+</html>

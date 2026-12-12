@@ -1,0 +1,89 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+env/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Generated outputs
+outputs/*
+uploads/*
+
+# Keep empty directories
+!outputs/.gitkeep
+!uploads/.gitkeep
+
+# Dataset
+Dataset/
+dataset_preview/
+
+# Backups and caches
+cleanup_backup/
+.pytest_cache/
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
+
+# Model files
+# Keep Models/best.pt and review other model files individually
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Python cache
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Generated files
+outputs/*
+uploads/*
+
+# Old datasets and backups
+Dataset/
+dataset_preview/
+cleanup_backup/
+
+# Base YOLO model
+yolo11n.pt
+
+# Logs
+*.log
+# Generated dataset output
+dataset_generator/output/
+
+# Cleanup records
+cleanup_manifest.json

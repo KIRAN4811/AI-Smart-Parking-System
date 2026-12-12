@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SmartPark AI</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="/admin/dashboard" class="sidebar-brand">
+                    <div class="logo-icon">🅿️</div>
+                    <div>SmartPark <span>Admin</span></div>
+                </a>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="/admin/dashboard" class="sidebar-link active">
+                    <span>📊</span> Overview Dashboard
+                </a>
+                <a href="/admin/parking-management" class="sidebar-link">
+                    <span>🅿️</span> Parking Management
+                </a>
+                <a href="/admin/reservations" class="sidebar-link">
+                    <span>📅</span> Reservations Overview
+                </a>
+                <a href="/admin/reports" class="sidebar-link">
+                    <span>📈</span> Reports & Analytics
+                </a>
+                <a href="/admin/settings" class="sidebar-link">
+                    <span>⚙️</span> System Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" id="btn-logout" class="btn btn-outline btn-block">
+                    <span>🚪</span> Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="admin-content">
+            <!-- Top Navbar -->
+            <header class="admin-navbar">
+                <div class="flex-between" style="width: 100%;">
+                    <div class="flex-between" style="gap: 1rem;">
+                        <button class="nav-toggle" id="sidebar-toggle" style="display: inline-block;">☰</button>
+                        <div class="admin-title-area">
+                            <h2>Admin Dashboard Overview</h2>
+                        </div>
+                    </div>
+
+                    <div class="admin-user-profile">
+                        <div class="user-avatar">A</div>
+                        <div>
+                            <div class="user-name">System Admin</div>
+                            <div class="user-role">Administrator</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <main class="admin-page-body">
+                <!-- System Status & Guidance Banner -->
+                <div class="admin-card mb-4" style="background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9)); border: 1px solid rgba(96, 165, 250, 0.2);">
+                    <div class="flex-between" style="flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <div class="text-muted mb-1" style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Facility Parking Status</div>
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                <span id="dash-overall-status" class="badge badge-green" style="font-size: 1rem; padding: 0.4rem 0.8rem;">PARKING AVAILABLE</span>
+                                <span class="text-muted" style="font-size: 0.9rem;">(Zone A - Main Lot)</span>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+                            <div style="text-align: right;">
+                                <div class="text-muted" style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase;">Recommended Slot</div>
+                                <div id="dash-recommended-slot" style="font-size: 1.3rem; font-weight: 800; color: #fbbf24;">Slot #--</div>
+                            </div>
+                            <div style="background: rgba(251, 191, 36, 0.15); border: 1px solid #fbbf24; border-radius: 8px; padding: 0.5rem 0.8rem; text-align: center;">
+                                <div style="font-size: 0.75rem; color: #fbbf24; font-weight: 700;">STRATEGY</div>
+                                <div id="dash-recommendation-strategy" style="font-size: 0.85rem; font-weight: 800; color: #ffffff;">NEAREST</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Main Stat Cards -->
+                <div class="admin-metrics-grid mb-4">
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.85rem; font-weight: 600;">TOTAL CAPACITY</div>
+                        <div id="dash-total-capacity" style="font-size: 2rem; font-weight: 800;">42</div>
+                        <div class="badge badge-blue mt-1">Zone A Capacity</div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.85rem; font-weight: 600;">AVAILABLE SLOTS</div>
+                        <div id="dash-available-slots" style="font-size: 2rem; font-weight: 800; color: #60a5fa;">-</div>
+                        <div class="badge badge-blue mt-1">Available (Blue)</div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.85rem; font-weight: 600;">OCCUPIED SLOTS</div>
+                        <div id="dash-occupied-slots" style="font-size: 2rem; font-weight: 800; color: #f87171;">-</div>
+                        <div class="badge badge-red mt-1">Occupied (Red)</div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.85rem; font-weight: 600;">RESERVED SLOTS</div>
+                        <div id="dash-reserved-slots" style="font-size: 2rem; font-weight: 800; color: #fbbf24;">-</div>
+                        <div class="badge badge-yellow mt-1">Reserved (Amber)</div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="text-muted mb-1" style="font-size: 0.85rem; font-weight: 600;">OCCUPANCY PERCENTAGE</div>
+                        <div id="dash-utilization-rate" style="font-size: 2rem; font-weight: 800; color: #34d399;">-</div>
+                        <div class="badge badge-green mt-1">Occupancy Rate</div>
+                    </div>
+                </div>
+
+                <!-- Main Grid Layout -->
+                <div class="dashboard-main-grid mb-4">
+                    <!-- Parking Statistics & Peak Occupancy Charts Visualizer -->
+                    <div class="admin-card">
+                        <h3 class="card-title mb-3">Occupancy Analytics & Hourly Trends</h3>
+                        <div class="chart-container-box" style="height: 280px;">
+                            <canvas id="overviewTrendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Reservation Summary Card -->
+                    <div class="admin-card">
+                        <h3 class="card-title mb-3">Reservation Summary</h3>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div class="flex-between" style="padding: 0.6rem 0.8rem; background: rgba(30, 41, 59, 0.5); border-radius: 6px;">
+                                <span class="text-muted" style="font-size: 0.9rem; font-weight: 600;">Active Reservations</span>
+                                <span id="dash-res-active" style="font-weight: 800; font-size: 1.1rem; color: #60a5fa;">-</span>
+                            </div>
+                            <div class="flex-between" style="padding: 0.6rem 0.8rem; background: rgba(30, 41, 59, 0.5); border-radius: 6px;">
+                                <span class="text-muted" style="font-size: 0.9rem; font-weight: 600;">Completed</span>
+                                <span id="dash-res-completed" style="font-weight: 800; font-size: 1.1rem; color: #34d399;">-</span>
+                            </div>
+                            <div class="flex-between" style="padding: 0.6rem 0.8rem; background: rgba(30, 41, 59, 0.5); border-radius: 6px;">
+                                <span class="text-muted" style="font-size: 0.9rem; font-weight: 600;">Cancelled / Expired</span>
+                                <span id="dash-res-cancelled" style="font-weight: 800; font-size: 1.1rem; color: #f87171;">-</span>
+                            </div>
+                            <div class="flex-between" style="padding: 0.6rem 0.8rem; border-top: 1px dashed var(--border-color); margin-top: 0.3rem;">
+                                <span style="font-size: 0.95rem; font-weight: 700;">Total Records</span>
+                                <span id="dash-res-total" style="font-weight: 800; font-size: 1.1rem; color: #ffffff;">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Driver Reservations Table -->
+                <div class="admin-card mb-4">
+                    <div class="flex-between mb-3">
+                        <h3 class="card-title mb-0">Recent Driver Reservations</h3>
+                        <a href="/admin/reservations" class="btn btn-sm btn-outline" style="font-size: 0.85rem; border-color: #60a5fa; color: #60a5fa;">
+                            View All Reservations →
+                        </a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Reservation ID</th>
+                                    <th>Driver Name</th>
+                                    <th>Slot</th>
+                                    <th>Vehicle Number</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dash-recent-reservations-body">
+                                <tr>
+                                    <td colspan="5" class="text-center py-3 text-muted">Loading recent driver reservations...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Parking Map Overview Quick Link -->
+                <div class="admin-card">
+                    <div class="flex-between" style="flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <h3 class="card-title mb-1">Live Parking Lot Layout Overview</h3>
+                            <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 0;">View 42 calibrated slot coordinates and live status colors on the interactive map.</p>
+                        </div>
+                        <a href="/parking-map" class="btn btn-primary">
+                            🗺️ Open Parking Map
+                        </a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

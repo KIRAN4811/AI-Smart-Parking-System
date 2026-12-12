@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Settings - SmartPark AI</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="/admin/dashboard" class="sidebar-brand">
+                    <div class="logo-icon">🅿️</div>
+                    <div>SmartPark <span>Admin</span></div>
+                </a>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="/admin/dashboard" class="sidebar-link">
+                    <span>📊</span> Overview Dashboard
+                </a>
+                <a href="/admin/parking-management" class="sidebar-link">
+                    <span>🅿️</span> Parking Management
+                </a>
+                <a href="/admin/reservations" class="sidebar-link">
+                    <span>📅</span> Reservations Overview
+                </a>
+                <a href="/admin/reports" class="sidebar-link">
+                    <span>📈</span> Reports & Analytics
+                </a>
+                <a href="/admin/settings" class="sidebar-link active">
+                    <span>⚙️</span> System Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" id="btn-logout" class="btn btn-outline btn-block">
+                    <span>🚪</span> Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="admin-content">
+            <!-- Top Navbar -->
+            <header class="admin-navbar">
+                <div class="flex-between" style="width: 100%;">
+                    <div class="flex-between" style="gap: 1rem;">
+                        <button class="nav-toggle" id="sidebar-toggle" style="display: inline-block;">☰</button>
+                        <div class="admin-title-area">
+                            <h2>System Settings & Facility Configuration</h2>
+                        </div>
+                    </div>
+
+                    <div class="admin-user-profile">
+                        <div class="user-avatar">A</div>
+                        <div>
+                            <div class="user-name">System Admin</div>
+                            <div class="user-role">Administrator</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Body -->
+            <main class="admin-page-body">
+                <div id="settings-alert" class="alert-box mb-4" style="display: none;"></div>
+
+                <!-- Read-Only System Information Card -->
+                <div class="admin-card mb-4">
+                    <h3 class="card-title mb-2">ℹ️ System Status Information</h3>
+                    <p class="text-muted mb-3" style="font-size: 0.85rem;">System environment indicators and runtime architecture details.</p>
+                    
+                    <div class="admin-metrics-grid mb-2">
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                            <div class="text-muted" style="font-size: 0.75rem; font-weight: 600;">APPLICATION NAME</div>
+                            <div style="font-weight: 700; font-size: 1.1rem; color: #60a5fa;">SmartPark AI Guidance</div>
+                        </div>
+
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                            <div class="text-muted" style="font-size: 0.75rem; font-weight: 600;">SYSTEM VERSION</div>
+                            <div style="font-weight: 700; font-size: 1.1rem; color: #34d399;">v1.0.0 (Production)</div>
+                        </div>
+
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                            <div class="text-muted" style="font-size: 0.75rem; font-weight: 600;">FACILITY CAPACITY</div>
+                            <div style="font-weight: 700; font-size: 1.1rem; color: #fbbf24;">42 Calibrated Slots</div>
+                        </div>
+
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                            <div class="text-muted" style="font-size: 0.75rem; font-weight: 600;">AI ENGINE</div>
+                            <div style="font-weight: 700; font-size: 1.1rem; color: #a78bfa;">YOLO v8 Active</div>
+                        </div>
+
+                        <div style="background: rgba(255,255,255,0.03); padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                            <div class="text-muted" style="font-size: 0.75rem; font-weight: 600;">LAST UPDATED</div>
+                            <div id="setting-last-updated" style="font-weight: 700; font-size: 0.95rem; color: #cbd5e1;">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="settings-form">
+                    <!-- Section 1: AI Model & Inference Settings -->
+                    <div class="admin-card mb-4">
+                        <h3 class="card-title mb-2">🤖 Computer Vision & AI Detection Configuration</h3>
+                        <p class="text-muted mb-4" style="font-size: 0.85rem;">Manage object detection parameters, score thresholds, and camera inference loop frequency.</p>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="setting-yolo-path" class="form-label">YOLO Model Weights Path</label>
+                                <input type="text" id="setting-yolo-path" name="yolo_model_path" class="form-control" placeholder="Models/best_v1.pt" required>
+                                <span class="text-muted" style="font-size: 0.75rem;">Path to PyTorch .pt model file inside backend directory.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="setting-confidence" class="form-label">Confidence Threshold (0.05 - 1.00)</label>
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <input type="number" id="setting-confidence" name="confidence_threshold" class="form-control" min="0.05" max="1.0" step="0.05" placeholder="0.25" required>
+                                    <span id="conf-value-tag" class="badge badge-blue" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">0.25</span>
+                                </div>
+                                <span class="text-muted" style="font-size: 0.75rem;">Minimum confidence required to classify a slot as Occupied.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="setting-interval" class="form-label">Inference Loop Interval (seconds)</label>
+                                <input type="number" id="setting-interval" name="inference_interval" class="form-control" min="1" max="3600" placeholder="5" required>
+                                <span class="text-muted" style="font-size: 0.75rem;">Time interval between consecutive AI frame detection runs.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Guidance & Recommendation Strategy -->
+                    <div class="admin-card mb-4">
+                        <h3 class="card-title mb-2">🧠 Smart Guidance & Recommendation Engine</h3>
+                        <p class="text-muted mb-4" style="font-size: 0.85rem;">Select the active slot recommendation strategy for drivers entering Zone A.</p>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="setting-strategy" class="form-label">Recommendation Strategy</label>
+                                <select id="setting-strategy" name="recommendation_strategy" class="form-control">
+                                    <option value="nearest">Nearest to Entrance (Recommended Default)</option>
+                                    <option value="available_first">First Available Numerical Slot</option>
+                                    <option value="zone_a">Zone A Priority Allocation</option>
+                                </select>
+                                <span class="text-muted" style="font-size: 0.75rem;">Reserved and camera-occupied slots are always excluded from recommendation.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Reservation & Capacity Rules -->
+                    <div class="admin-card mb-4">
+                        <h3 class="card-title mb-2">🅿️ Facility Capacity & Reservation Policy</h3>
+                        <p class="text-muted mb-4" style="font-size: 0.85rem;">Configure driver booking duration limits, timeout windows, and facility capacity.</p>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="setting-capacity" class="form-label">Total Calibrated Capacity (Read-Only)</label>
+                                <input type="number" id="setting-capacity" name="parking_capacity" class="form-control" value="42" readonly style="background: rgba(255,255,255,0.05); color: #94a3b8; cursor: not-allowed;">
+                                <span class="text-muted" style="font-size: 0.75rem;">Calibrated capacity is fixed at 42 slots to protect map geometry.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="setting-res-enabled" class="form-label">Reservation System Status</label>
+                                <select id="setting-res-enabled" name="reservation_enabled" class="form-control">
+                                    <option value="true">Enabled (Active)</option>
+                                    <option value="false">Disabled (Maintenance)</option>
+                                </select>
+                                <span class="text-muted" style="font-size: 0.75rem;">Master control toggle for online driver slot booking.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="setting-max-duration" class="form-label">Max Reservation Duration (minutes)</label>
+                                <input type="number" id="setting-max-duration" name="max_reservation_duration" class="form-control" min="5" max="1440" placeholder="120" required>
+                                <span class="text-muted" style="font-size: 0.75rem;">Maximum driver reservation window allowed per booking.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="setting-timeout" class="form-label">Reservation Grace Timeout (minutes)</label>
+                                <input type="number" id="setting-timeout" name="reservation_timeout" class="form-control" min="1" max="120" placeholder="15" required>
+                                <span class="text-muted" style="font-size: 0.75rem;">Grace window for arrival before reservation automatically expires.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Interface Theme -->
+                    <div class="admin-card mb-4">
+                        <h3 class="card-title mb-2">🎨 Interface Appearance</h3>
+                        <p class="text-muted mb-4" style="font-size: 0.85rem;">Select visual presentation options for admin management views.</p>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="setting-theme" class="form-label">Visual Theme Mode</label>
+                                <select id="setting-theme" name="system_theme" class="form-control">
+                                    <option value="dark">Dark Theme (Default)</option>
+                                    <option value="light">Light Theme</option>
+                                </select>
+                                <span class="text-muted" style="font-size: 0.75rem;">System display theme preference.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit & Reset Controls Bar -->
+                    <div class="admin-card">
+                        <div class="flex-between" style="flex-wrap: wrap; gap: 1rem;">
+                            <div class="text-muted" style="font-size: 0.85rem;">Settings are saved into database and applied immediately.</div>
+                            <div style="display: flex; gap: 0.75rem;">
+                                <button type="button" id="btn-reset-settings" class="btn btn-outline" style="border-color: #f87171; color: #f87171;">
+                                    🔄 Reset to Defaults
+                                </button>
+                                <button type="submit" id="btn-save-settings" class="btn btn-primary">
+                                    💾 Save Configuration Settings
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

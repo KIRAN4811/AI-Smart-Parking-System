@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Parking Image - AI-Based Smart Parking Guidance & Reservation System</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/pages.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="container">
+            <a href="/" class="logo-brand">
+                <div class="logo-icon">🅿️</div>
+                <div class="logo-text">AI-Based Smart Parking Guidance & Reservation System</div>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/upload" class="active">Upload</a></li>
+                <li><a href="/results">Results</a></li>
+                <li><a href="/parking-map">Parking Map</a></li>
+                <li><a href="/admin/login" class="btn btn-outline">Admin Login</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="main-wrapper upload-wrapper">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">AI Analysis</div>
+                <h1 class="section-title">Upload Parking Frame Image</h1>
+                <p class="subtitle" style="margin: 0.5rem auto 0 auto;">Select or drop a CCTV parking lot camera frame image for YOLOv11 AI detection.</p>
+            </div>
+
+            <!-- Error Banner Container -->
+            <div class="card mb-3" id="error-card" style="display: none; border-color: #ef4444; background: rgba(239, 68, 68, 0.1);">
+                <div class="flex-between">
+                    <div style="color: #f87171; font-weight: 600;" id="error-message">Error message details go here</div>
+                </div>
+            </div>
+
+            <!-- Upload Dropzone Area -->
+            <div class="dropzone-container" id="dropzone">
+                <div class="dropzone-icon">📸</div>
+                <h3 class="dropzone-title">Drag & Drop Parking Image Here</h3>
+                <p class="dropzone-hint">Supports high-resolution JPG, JPEG, and PNG formats (Max: 10MB)</p>
+                <button type="button" class="btn btn-primary">Browse Files</button>
+                <input type="file" id="file-input" class="file-input-hidden" accept=".jpg,.jpeg,.png">
+            </div>
+
+            <!-- Client Image Preview Container -->
+            <div class="preview-container" id="preview-container">
+                <h3 class="card-title mb-2">Selected Image Preview</h3>
+                <div class="text-center">
+                    <img id="preview-img" class="preview-img" src="" alt="Parking Frame Preview">
+                </div>
+                <div class="flex-between" style="padding: 0.5rem 0; flex-wrap: wrap; gap: 1rem;">
+                    <div>
+                        <strong id="file-name">filename.jpg</strong>
+                        <div class="text-muted" id="file-size">0.00 MB</div>
+                    </div>
+                    <div class="upload-actions">
+                        <button type="button" class="btn btn-primary btn-lg" id="btn-detect">🔍 Detect Parking</button>
+                        <button type="button" class="btn btn-outline" id="btn-clear">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Guidance Card -->
+            <div class="card mt-4 text-center">
+                <h3 class="card-title">Detection Workflow</h3>
+                <p class="card-desc">Click <strong>Detect Parking</strong> to upload your image to the FastAPI backend service for YOLOv11 vehicle occupancy detection.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Simplified Professional Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <h3 class="footer-title">AI-Based Smart Parking Guidance & Reservation System</h3>
+            <p class="footer-tagline">Smart AI-powered parking guidance and reservation platform.</p>
+            <div class="footer-copyright">
+                &copy; 2026 AI-Based Smart Parking Guidance & Reservation System. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/upload.js"></script>
+</body>
+</html>
